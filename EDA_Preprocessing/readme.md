@@ -10,36 +10,24 @@
 
 SkillMatch AI adalah sistem rekomendasi karir berbasis Machine Learning. User menginput skill yang dimiliki, dan sistem merekomendasikan career path yang paling cocok beserta persentase kecocokannya.
 
-Notebook ini mengerjakan **tahap Data Analyst & Preprocessing** — mulai dari eksplorasi dataset mentah hingga menghasilkan artifact yang siap digunakan oleh tim ML Engineer untuk training model.
+Folder `EDA_Preprocessing/` ini mengerjakan **tahap Data Analyst & Preprocessing** mulai dari eksplorasi dataset mentah hingga menghasilkan artifact yang siap digunakan oleh tim ML Engineer untuk training model.
 
 ---
 
 ## 📁 Struktur File
 
 ```
-SkillMatch-ml/
+skillmatch-ml/
 │
-├── Rev_SkillMatch_AI_EDA_Preprocessing.ipynb   ← Notebook utama (jalankan di Google Colab)
-│
-├── outputs/
-│   ├── dataset_clean.csv          ← Dataset bersih (4.999 rows, 8 kolom)
-│   ├── filtered_dataset.csv       ← Dataset final untuk training (896 rows, 10 kolom)
-│   ├── filtered_tfidf.pkl         ← TF-IDF Vectorizer (fitted)
-│   ├── filtered_vectors.npz       ← TF-IDF matrix (sparse, 896 × 378)
-│   ├── career_keywords.json       ← Keyword tiap career untuk fallback matching
-│   ├── recommendation_assets.json ← Metadata model (jumlah fitur, career, profil)
-│   ├── skills_inventory.csv       ← Semua skill unik + frekuensi
-│   └── unique_skills.json         ← List skill unik (untuk UI dropdown frontend)
-│
-└── visualizations/
-    ├── eda_career_distribution.png
-    ├── eda_education_cgpa.png
-    ├── eda_spec_cert.png
-    ├── eda_skills_raw.png
-    ├── eda_skills_clean.png
-    ├── eda_skill_career_heatmap.png
-    └── eda_tfidf_terms.png
+├── EDA_Preprocessing/                          ← 📂 Folder ini
+│   ├── README.md                               ← File ini
+│   ├── Rev_SkillMatch_AI_EDA_Preprocessing.ipynb  ← Notebook utama (Google Colab)
+│   │
+│   └── SkillMatch_AI_Artifacts.zip             ← 📦 Semua output artifact (download di sini)```
+└── ...
 ```
+
+> 📦 **Download semua artifact sekaligus:** [`SkillMatch_AI_Artifacts.zip`](https://github.com/pijak-skillmatch/skillmatch-ml/blob/main/EDA_Preprocessing/SkillMatch_AI_Artifacts.zip)
 
 ---
 
