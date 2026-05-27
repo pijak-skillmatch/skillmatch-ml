@@ -1,0 +1,25 @@
+{
+  "total_rows_raw": 5000,
+  "total_rows_clean": 4999,
+  "duplicates_removed": 1,
+  "missing_values": 0,
+  "unique_careers": 12,
+  "unique_skills": 10,
+  "tfidf_features": 327,
+  "train_size": 3999,
+  "test_size": 1000,
+  "career_classes": [
+    "Business Analyst",
+    "Clerk",
+    "Data Entry Operator",
+    "Financial Analyst",
+    "Junior Accountant",
+    "Marketing Executive",
+    "Ml Engineer",
+    "Professor",
+    "Research Scientist",
+    "Sales Assistant",
+    "School Counselor",
+    "Software Engineer"
+  ]
+}
