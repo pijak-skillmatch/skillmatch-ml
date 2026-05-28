@@ -1,0 +1,74 @@
+{
+    "ml engineer": [
+        "machine learning",
+        "deep learning",
+        "tensorflow",
+        "python"
+    ],
+    "software engineer": [
+        "programming",
+        "software development",
+        "java",
+        "python"
+    ],
+    "research scientist": [
+        "research",
+        "publication",
+        "academic writing",
+        "data science"
+    ],
+    "financial analyst": [
+        "finance",
+        "financial analysis",
+        "investment",
+        "accounting"
+    ],
+    "business analyst": [
+        "business analysis",
+        "data analysis",
+        "power bi",
+        "tableau"
+    ],
+    "junior accountant": [
+        "accounting",
+        "bookkeeping",
+        "taxation",
+        "financial reporting"
+    ],
+    "marketing executive": [
+        "digital marketing",
+        "seo",
+        "social media marketing",
+        "brand management"
+    ],
+    "sales assistant": [
+        "sales",
+        "customer service",
+        "retail",
+        "sales presentation"
+    ],
+    "school counselor": [
+        "counseling",
+        "psychology",
+        "mental health",
+        "student counseling"
+    ],
+    "professor": [
+        "research",
+        "teaching",
+        "academic writing",
+        "publication"
+    ],
+    "data entry operator": [
+        "data entry",
+        "typing",
+        "spreadsheet",
+        "ms office"
+    ],
+    "clerk": [
+        "office administration",
+        "documentation",
+        "filing",
+        "record keeping"
+    ]
+}
