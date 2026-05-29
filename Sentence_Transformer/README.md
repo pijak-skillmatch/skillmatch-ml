@@ -1,244 +1,278 @@
 # SkillMatch AI — Sentence Transformer Experiment
 
-## 📌 Deskripsi
+## Deskripsi
 
-Folder ini berisi eksperimen pengembangan lanjutan untuk meningkatkan kualitas sistem rekomendasi karir pada SkillMatch AI menggunakan pendekatan **Sentence Transformer**.
+Folder ini berisi eksperimen evaluasi penggunaan Sentence Transformer sebagai alternatif pendekatan TF-IDF pada sistem rekomendasi karir SkillMatch AI.
 
-Implementasi saat ini pada SkillMatch AI masih menggunakan:
+Eksperimen dilakukan untuk menjawab pertanyaan utama:
 
-- TF-IDF Vectorization
-- Cosine Similarity
-- Content-Based Recommendation
-
-Pendekatan tersebut cukup efektif untuk dataset saat ini, namun masih memiliki keterbatasan karena bergantung pada pencocokan kata secara eksplisit (keyword matching).
-
-Sentence Transformer akan dieksplorasi sebagai solusi untuk memahami hubungan semantik antar skill dan career profile secara lebih baik.
+> Apakah Sentence Transformer mampu meningkatkan kualitas rekomendasi karir pada dataset SkillMatch AI dibandingkan pendekatan TF-IDF?
 
 ---
 
-## 🎯 Tujuan Eksperimen
+## Tujuan Eksperimen
 
-Pengembangan ini bertujuan untuk:
+Tujuan utama eksperimen ini adalah:
 
-1. Memahami makna semantik antar skill.
-2. Mengurangi ketergantungan pada exact keyword matching.
-3. Meningkatkan kualitas recommendation ranking.
-4. Menangani sinonim dan variasi penulisan skill.
-5. Menghasilkan recommendation system yang lebih fleksibel dan modern.
-
----
-
-## ⚠️ Keterbatasan Pendekatan TF-IDF
-
-Model rekomendasi saat ini menggunakan TF-IDF.
-
-Contoh:
-
-```text
-User Skill:
-machine learning
-
-Career Profile:
-artificial intelligence
-```
-
-TF-IDF akan menganggap kedua istilah tersebut berbeda karena tidak memiliki token yang sama.
-
-Akibatnya similarity score dapat menjadi rendah meskipun secara makna kedua istilah tersebut sangat berkaitan.
+1. Mengevaluasi kemampuan Sentence Transformer dalam memahami hubungan semantik antar profil karir.
+2. Membandingkan hasil rekomendasi dengan pendekatan TF-IDF.
+3. Mengidentifikasi keterbatasan dataset yang dapat mempengaruhi performa model modern.
+4. Menentukan apakah Sentence Transformer layak digunakan pada MVP SkillMatch AI.
 
 ---
 
-## 🧠 Mengapa Sentence Transformer?
+## Model yang Digunakan
 
-Sentence Transformer menghasilkan representasi vektor (embedding) yang menangkap makna suatu kalimat atau teks.
-
-Contoh:
-
-```text
-machine learning
-artificial intelligence
-deep learning
-```
-
-Ketiga istilah tersebut akan berada pada posisi embedding yang berdekatan karena memiliki hubungan semantik yang kuat.
-
-Hal ini memungkinkan sistem memberikan rekomendasi yang lebih relevan dibandingkan pendekatan berbasis keyword.
-
----
-
-## 🏗️ Arsitektur yang Direncanakan
-
-```text
-User Profile
-      │
-      ▼
-Sentence Transformer
-      │
-      ▼
-Embedding Vector
-      │
-      ▼
-Cosine Similarity
-      │
-      ▼
-Career Ranking
-      │
-      ▼
-Top-N Recommendation
-```
-
----
-
-## 🔬 Rencana Eksperimen
-
-Tahap pengembangan yang direncanakan:
-
-### 1. Dataset Analysis
-
-Analisis ulang dataset untuk memahami:
-
-- distribusi skill
-- distribusi career
-- hubungan career dan specialization
-- semantic overlap antar career
-
----
-
-### 2. Career Profile Embedding
-
-Mengubah setiap career profile menjadi embedding menggunakan model Sentence Transformer.
-
-Contoh:
-
-```python
-career_embedding = model.encode(career_profile)
-```
-
----
-
-### 3. User Profile Embedding
-
-Mengubah input pengguna menjadi embedding.
-
-Contoh:
-
-```python
-user_embedding = model.encode(user_profile)
-```
-
----
-
-### 4. Similarity Calculation
-
-Menggunakan cosine similarity pada embedding.
-
-```python
-similarity_score =
-cosine_similarity(
-    user_embedding,
-    career_embedding
-)
-```
-
----
-
-### 5. Evaluation
-
-Membandingkan performa:
-
-| Metode               | Kelebihan                        |
-| -------------------- | -------------------------------- |
-| TF-IDF               | Cepat dan ringan                 |
-| Sentence Transformer | Lebih memahami konteks dan makna |
-
-Evaluasi dilakukan berdasarkan:
-
-- kualitas ranking
-- relevansi recommendation
-- kemampuan menangani sinonim
-- kualitas semantic matching
-
----
-
-## 🤖 Kandidat Model
-
-Beberapa model yang akan dieksplorasi:
+Eksperimen menggunakan model:
 
 ### all-MiniLM-L6-v2
 
-Keunggulan:
+Karakteristik:
 
-- ringan
-- cepat
-- ukuran kecil
-- cocok untuk deployment
+- Embedding Dimension: 384
+- Ringan dan cepat
+- Cocok untuk inference real-time
+- Salah satu model Sentence Transformer paling populer
 
----
+Library yang digunakan:
 
-### all-mpnet-base-v2
-
-Keunggulan:
-
-- kualitas embedding lebih tinggi
-- semantic understanding lebih baik
-
-Kekurangan:
-
-- lebih besar
-- inferensi lebih lambat
-
----
-
-## 📂 Struktur Folder
-
-```text
-Sentence_Transformer/
-│
-├── future_experiment.ipynb
-├── artifacts/
-└── README.md
+```python
+sentence-transformers
 ```
 
 ---
 
-## 🚀 Status Pengembangan
+## Struktur Eksperimen
 
-Saat ini folder ini masih berada pada tahap:
+### 1. Dataset Analysis
+
+Dilakukan analisis ulang terhadap dataset hasil preprocessing untuk memahami:
+
+- distribusi career
+- distribusi skill
+- distribusi specialization
+- kualitas semantic signal
+
+---
+
+### 2. Semantic Profile Construction
+
+Setiap profil career diubah menjadi representasi teks yang lebih deskriptif.
+
+Contoh:
 
 ```text
-Research & Experiment Planning
+Education Level: Bachelor
+Specialization: Computer Science
+Skills: Python, Machine Learning
+Certification: AWS Certified
 ```
 
-Belum digunakan pada sistem utama.
+---
 
-Implementasi utama SkillMatch AI masih menggunakan:
+### 3. Embedding Generation
+
+Semantic profile kemudian diubah menjadi embedding vector menggunakan Sentence Transformer.
+
+```python
+career_embeddings = model.encode(
+    semantic_profiles
+)
+```
+
+Hasil:
+
+```text
+Total Profiles      : 4.999
+Embedding Dimension : 384
+Embedding Shape     : (4999, 384)
+```
+
+---
+
+### 4. Similarity Search
+
+Rekomendasi dilakukan menggunakan:
+
+```text
+Cosine Similarity
+```
+
+antara:
+
+- User Embedding
+- Career Embedding
+
+---
+
+## Dataset Forensics
+
+Untuk memahami kualitas hasil rekomendasi, dilakukan analisis lebih mendalam terhadap struktur dataset.
+
+### Temuan 1 — Hanya Memiliki 10 Skill Unik
+
+Dataset hanya memiliki:
+
+```text
+10 unique skills
+```
+
+yaitu:
+
+- accounting
+- communication
+- counseling
+- data analysis
+- financial analysis
+- machine learning
+- marketing
+- ms office
+- python
+- sql
+
+Jumlah skill yang sangat sedikit menyebabkan banyak career memiliki kombinasi skill yang mirip.
+
+---
+
+### Temuan 2 — Career-Skill Overlap Sangat Tinggi
+
+Analisis Career × Skill menunjukkan bahwa hampir seluruh skill muncul pada semua career.
+
+Contoh:
+
+- Python muncul pada Marketing Executive
+- Accounting muncul pada Software Engineer
+- Machine Learning muncul pada School Counselor
+
+Akibatnya batas antar career menjadi sangat kabur.
+
+---
+
+### Temuan 3 — Weak Semantic Signal
+
+Meskipun menggunakan model embedding modern, rekomendasi yang dihasilkan sering kali tidak sesuai dengan domain profile pengguna.
+
+Contoh:
+
+#### Profile Machine Learning
+
+Rekomendasi tertinggi:
+
+- Business Analyst
+- Marketing Executive
+- Financial Analyst
+
+#### Profile Finance
+
+Rekomendasi tertinggi:
+
+- Professor
+- ML Engineer
+- Software Engineer
+
+Hasil tersebut menunjukkan bahwa masalah utama berasal dari struktur dataset, bukan dari model yang digunakan.
+
+---
+
+## Hasil Evaluasi
+
+### Kelebihan Sentence Transformer
+
+- Memahami makna teks secara semantik
+- Tidak bergantung pada exact keyword matching
+- Dapat menangani sinonim lebih baik dibanding TF-IDF
+- Embedding dapat digunakan untuk berbagai eksperimen lanjutan
+
+### Kekurangan pada Dataset Saat Ini
+
+- Career profile terlalu mirip
+- Skill overlap sangat tinggi
+- Variasi data rendah
+- Semantic signal antar career lemah
+
+Akibatnya peningkatan kualitas rekomendasi belum terlihat signifikan.
+
+---
+
+## Perbandingan dengan TF-IDF
+
+| Aspek                       | TF-IDF       | Sentence Transformer |
+| --------------------------- | ------------ | -------------------- |
+| Semantic Understanding      | Rendah       | Tinggi               |
+| Kecepatan                   | Sangat Cepat | Cepat                |
+| Interpretabilitas           | Tinggi       | Sedang               |
+| Kebutuhan Komputasi         | Rendah       | Sedang               |
+| Hasil pada Dataset Saat Ini | Baik         | Mirip                |
+
+Kesimpulan sementara:
+
+> Sentence Transformer tidak memberikan peningkatan yang signifikan pada dataset SkillMatch AI saat ini.
+
+---
+
+## Artifacts
+
+Eksperimen menghasilkan beberapa artifact:
+
+```text
+artifacts/
+├── career_embeddings.npy
+├── dataset_with_profiles.csv
+└── experiment_report.json
+```
+
+Keterangan:
+
+- career_embeddings.npy → embedding seluruh profile career
+- dataset_with_profiles.csv → dataset yang telah dilengkapi semantic profile
+- experiment_report.json → ringkasan metadata eksperimen
+
+---
+
+## Kesimpulan
+
+Eksperimen menunjukkan bahwa Sentence Transformer berhasil menghasilkan representasi semantik yang baik untuk setiap profil career.
+
+Namun kualitas rekomendasi masih dibatasi oleh kualitas dataset yang memiliki:
+
+- jumlah skill sangat sedikit
+- overlap skill yang tinggi
+- hubungan career-skill yang lemah
+
+Dengan kondisi dataset saat ini, Sentence Transformer belum memberikan peningkatan yang signifikan dibandingkan pendekatan TF-IDF.
+
+---
+
+## Keputusan Tim
+
+Untuk MVP SkillMatch AI, pendekatan utama yang digunakan tetap:
 
 ```text
 TF-IDF + Cosine Similarity
 ```
 
-yang tersedia pada folder:
+Alasan:
 
-```text
-Recommendation_System/
-```
+- lebih sederhana
+- lebih ringan
+- lebih mudah dijelaskan
+- memberikan performa yang sebanding pada dataset saat ini
 
----
-
-## 📈 Target Pengembangan
-
-Pengembangan Sentence Transformer diharapkan mampu:
-
-- meningkatkan kualitas rekomendasi
-- mengurangi semantic mismatch
-- menangani sinonim skill secara otomatis
-- memberikan ranking yang lebih relevan
-- menjadi fondasi sistem rekomendasi generasi berikutnya
+Sentence Transformer tetap disimpan sebagai jalur pengembangan lanjutan apabila di masa depan tersedia dataset yang lebih kaya dan realistis.
 
 ---
 
-## 📌 Catatan
+## Future Work
 
-Eksperimen ini merupakan bagian dari roadmap pengembangan SkillMatch AI dan akan dilakukan setelah sistem rekomendasi berbasis TF-IDF mencapai versi stabil.
+Beberapa pengembangan yang direkomendasikan:
 
-Tujuan utama eksperimen ini bukan menggantikan sistem saat ini secara langsung, tetapi mengevaluasi apakah pendekatan semantic embedding dapat memberikan peningkatan kualitas rekomendasi yang signifikan dibandingkan TF-IDF.
+1. Menggunakan dataset career yang lebih realistis.
+2. Menambah jumlah skill dan career domain.
+3. Menambahkan job description sebagai sumber informasi tambahan.
+4. Fine-tuning Sentence Transformer pada domain career recommendation.
+5. Mengembangkan hybrid recommendation system.
+6. Menggabungkan semantic similarity dengan rule-based recommendation.
+
+---
+
+## SkillMatch AI — Capstone Project PJK-GM002

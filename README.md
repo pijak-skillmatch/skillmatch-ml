@@ -30,7 +30,7 @@ Tujuan utama pengembangan SkillMatch AI adalah:
 
 ---
 
-## 🏗️ Arsitektur Project
+## 🏗️ Arsitektur Sistem
 
 Saat ini SkillMatch AI menggunakan pendekatan:
 
@@ -79,7 +79,8 @@ skillmatch-ml/
 │   └── README.md
 │
 ├── Sentence_Transformer/
-│   ├── future_experiment.ipynb
+│   ├── SkillMatch_AI_Sentence_Transformer.ipynb
+│   ├── artifacts/
 │   └── README.md
 │
 └── README.md
@@ -145,12 +146,12 @@ EDA_Preprocessing/
 
 Tahap preprocessing meliputi:
 
-- Duplicate removal
-- Missing value handling
-- Skill normalization
-- Text standardization
-- CGPA categorization
-- Career profile generation
+- Duplicate Removal
+- Missing Value Handling
+- Skill Normalization
+- Text Standardization
+- CGPA Categorization
+- Career Profile Generation
 
 Output utama:
 
@@ -177,25 +178,77 @@ Output:
 - Similarity Score
 - Matching Career Profile
 
+Folder:
+
+```text
+Recommendation_System/
+```
+
 ---
 
-### 4. Future Development
+### 4. Sentence Transformer Experiment
 
-Sebagai pengembangan berikutnya, project akan mengeksplorasi pendekatan:
+Selain sistem rekomendasi utama berbasis TF-IDF, dilakukan juga eksperimen menggunakan Sentence Transformer untuk mengevaluasi kemampuan semantic embedding dalam memahami hubungan antar profil karir.
 
-### Sentence Transformer
+Eksperimen dilakukan menggunakan model:
 
-Tujuan:
+```text
+all-MiniLM-L6-v2
+```
 
-- memahami makna semantik antar skill
-- meningkatkan kualitas rekomendasi
-- mengurangi ketergantungan pada exact keyword matching
+Tahapan eksperimen meliputi:
 
-Folder pengembangan:
+- Semantic Profile Construction
+- Embedding Generation
+- Similarity Search
+- Dataset Forensics
+- Recommendation Evaluation
+
+Folder:
 
 ```text
 Sentence_Transformer/
 ```
+
+---
+
+## 🔬 Hasil Eksperimen Sentence Transformer
+
+Eksperimen Sentence Transformer dilakukan untuk mengevaluasi apakah semantic embedding mampu meningkatkan kualitas rekomendasi dibandingkan pendekatan TF-IDF.
+
+Hasil analisis menunjukkan bahwa:
+
+- Sentence Transformer berhasil menghasilkan embedding profile dengan dimensi 384.
+- Similarity score antar profile cenderung sangat tinggi.
+- Career recommendation masih kurang relevan untuk beberapa profile domain-spesifik.
+- Penyebab utama berasal dari kualitas dataset yang memiliki hanya 10 skill unik dan overlap skill yang sangat tinggi antar career.
+
+### Temuan Dataset Forensics
+
+Analisis lebih lanjut menunjukkan bahwa:
+
+- setiap skill muncul pada hampir seluruh career
+- batas antar career sangat kabur
+- hubungan career dan skill relatif lemah
+- semantic signal dataset masih rendah
+
+Akibatnya, meskipun menggunakan model embedding modern, kualitas rekomendasi belum meningkat secara signifikan.
+
+### Kesimpulan Eksperimen
+
+Pada dataset SkillMatch AI saat ini:
+
+```text
+Sentence Transformer ≈ TF-IDF
+```
+
+Karena itu sistem utama tetap menggunakan:
+
+```text
+TF-IDF + Cosine Similarity
+```
+
+sebagai recommendation engine utama.
 
 ---
 
@@ -236,14 +289,11 @@ Pendekatan recommendation system terbukti lebih fleksibel dan lebih sesuai denga
 - Matplotlib
 - Seaborn
 
-### Machine Learning
+### Machine Learning & NLP
 
 - Scikit-learn
 - TF-IDF Vectorizer
 - Cosine Similarity
-
-### Future Development
-
 - Sentence Transformers
 - Hugging Face Transformers
 
@@ -260,22 +310,20 @@ cd skillmatch-ml
 
 ### 2. Install Dependencies
 
-```bash
-pip install pandas numpy matplotlib seaborn scikit-learn
-```
+Install dependency sesuai notebook yang akan dijalankan.
+
+Sebagian besar notebook juga dapat dijalankan langsung melalui Google Colab tanpa konfigurasi tambahan.
 
 ### 3. Jalankan Notebook
 
-Mulai dari:
+Urutan yang direkomendasikan:
 
 ```text
 EDA_Preprocessing/
-```
-
-kemudian lanjut ke:
-
-```text
+        ↓
 Recommendation_System/
+        ↓
+Sentence_Transformer/
 ```
 
 ---
@@ -290,15 +338,17 @@ Recommendation_System/
 - [x] TF-IDF Recommendation System
 - [x] Semantic Filtering
 - [x] Recommendation Visualization
+- [x] Sentence Transformer Experiment
+- [x] Dataset Forensics Analysis
 
 ### Next Version
 
-- [ ] Sentence Transformer Recommendation
 - [ ] Explainable Recommendation
-- [ ] Career Roadmap Recommendation
 - [ ] Skill Gap Analysis
+- [ ] Career Roadmap Recommendation
 - [ ] REST API Integration
 - [ ] Web Application Deployment
+- [ ] Real-World Career Dataset Integration
 
 ---
 
@@ -307,6 +357,7 @@ Recommendation_System/
 ### PJK-GM002
 
 Capstone Project
-AI for Smart Recommendation Systems
+
+### AI for Smart Recommendation Systems
 
 SkillMatch AI dikembangkan sebagai bagian dari proyek Capstone untuk mengeksplorasi penerapan Artificial Intelligence dalam bidang career recommendation dan personalized learning.
