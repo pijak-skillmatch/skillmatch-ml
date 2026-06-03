@@ -1,363 +1,658 @@
-# SkillMatch AI
+# SkillMatch AI - Machine Learning Development
 
-> Sistem Rekomendasi Karir Berbasis Artificial Intelligence untuk membantu pengguna menemukan jalur karir yang paling sesuai berdasarkan profil akademik dan keterampilan yang dimiliki.
-
-## 📌 Tentang Project
-
-SkillMatch AI merupakan proyek Capstone yang dikembangkan dalam tema **AI for Smart Recommendation Systems**.
-
-Project ini bertujuan membangun sistem rekomendasi karir yang mampu memberikan beberapa alternatif career path berdasarkan kombinasi:
-
-- Education Level
-- Specialization
-- Skills
-- Certifications
-- Academic Performance (CGPA)
-
-Berbeda dengan sistem klasifikasi tradisional yang hanya menghasilkan satu prediksi kelas, SkillMatch AI menggunakan pendekatan rekomendasi berbasis kemiripan profil sehingga mampu memberikan beberapa rekomendasi karir yang relevan beserta tingkat kecocokannya.
+> Sistem Rekomendasi Industri dan Skill Gap Berbasis Artificial Intelligence untuk membantu pengguna menemukan industri yang sesuai, mengidentifikasi keterampilan yang perlu dipelajari, dan menyusun roadmap pembelajaran yang terarah.
 
 ---
 
-## 🎯 Tujuan Project
+# 📌 Tentang Project
 
-Tujuan utama pengembangan SkillMatch AI adalah:
-
-1. Membantu mahasiswa dan fresh graduate menemukan jalur karir yang sesuai dengan kompetensinya.
-2. Mengembangkan sistem rekomendasi karir berbasis Artificial Intelligence.
-3. Mengimplementasikan pendekatan Content-Based Recommendation System menggunakan teknik Natural Language Processing (NLP).
-4. Menyediakan rekomendasi karir yang lebih fleksibel dibandingkan pendekatan klasifikasi multiclass.
-5. Menjadi fondasi untuk pengembangan platform career recommendation berbasis web.
-
----
-
-## 🏗️ Arsitektur Sistem
-
-Saat ini SkillMatch AI menggunakan pendekatan:
+SkillMatch AI merupakan proyek Capstone yang dikembangkan dalam tema:
 
 ```text
-User Profile
-     │
-     ▼
-Career Profile Builder
-     │
-     ▼
-TF-IDF Vectorization
-     │
-     ▼
-Cosine Similarity
-     │
-     ▼
-Career Ranking
-     │
-     ▼
-Top-N Career Recommendation
+AI for Smart Recommendation Systems
 ```
 
-Komponen utama:
+Tujuan utama project ini adalah membantu pengguna menjawab tiga pertanyaan penting:
 
-- Weighted Career Profile
-- Semantic Consistency Filtering
-- TF-IDF Vectorization
-- Cosine Similarity Matching
-- Top-N Recommendation Engine
+### 1. Industri Apa yang Cocok untuk Saya?
+
+Contoh:
+
+Input:
+
+```text
+Python, SQL
+```
+
+Output:
+
+```text
+Software — 81%
+Finance — 16%
+```
 
 ---
 
-## 📂 Struktur Repository
+### 2. Skill Apa yang Harus Saya Pelajari Selanjutnya?
+
+Contoh:
+
+```text
+AWS
+React
+Machine Learning
+```
+
+---
+
+### 3. Bagaimana Urutan Belajarnya?
+
+Contoh:
+
+```text
+Intermediate
+├── React
+└── Java
+
+Advanced
+├── AWS
+└── Machine Learning
+```
+
+---
+
+# 🚀 Evolusi Project
+
+SkillMatch AI mengalami beberapa iterasi penelitian sebelum mencapai arsitektur saat ini.
+
+## Phase 1 — Career Recommendation System
+
+Dataset:
+
+```text
+Career Path Recommendation Dataset
+```
+
+Pendekatan:
+
+- TF-IDF
+- Cosine Similarity
+- Content-Based Recommendation
+
+Hasil:
+
+- Sistem mampu menghasilkan rekomendasi karier
+- Hubungan antara skill dan career relatif lemah
+- Kualitas rekomendasi sangat bergantung pada keterbatasan dataset
+
+---
+
+## Phase 2 — Semantic Recommendation
+
+Pendekatan:
+
+- Sentence Transformers
+- Semantic Embedding
+- Similarity Search
+
+Model yang dieksplorasi:
+
+```text
+all-MiniLM-L6-v2
+```
+
+Hasil:
+
+- Pemahaman semantik meningkat
+- Kualitas rekomendasi tetap dibatasi struktur dataset
+- Similarity score cenderung terlalu tinggi
+
+Kesimpulan:
+
+```text
+Sentence Transformer ≈ TF-IDF
+```
+
+untuk dataset awal yang digunakan.
+
+---
+
+## Phase 3 — Industry & Skill Gap Recommendation (Saat Ini)
+
+Dataset:
+
+```text
+AI-Powered Job Recommendations
+```
+
+Fokus baru:
+
+```text
+Industry Recommendation
++
+Skill Gap Recommendation
+```
+
+Alasan:
+
+Hasil EDA menunjukkan bahwa:
+
+```text
+Hubungan Skill ↔ Industry sangat kuat
+```
+
+sedangkan:
+
+```text
+Hubungan Skill ↔ Job Title relatif lemah
+```
+
+Sehingga strategi rekomendasi diubah secara menyeluruh.
+
+---
+
+# 🏗️ Arsitektur Sistem Saat Ini
+
+```text
+User Skills
+      │
+      ▼
+Industry Recommendation
+(Logistic Regression)
+      │
+      ▼
+Skill Gap Recommendation
+(Co-occurrence Analysis
+ + Association Rules)
+      │
+      ▼
+Learning Path Recommendation
+      │
+      ▼
+Explainable AI Recommendation
+```
+
+---
+
+# 📂 Struktur Repository
 
 ```text
 skillmatch-ml/
 │
 ├── EDA_Preprocessing/
-│   ├── SkillMatch_AI_EDA_Preprocessing.ipynb
-│   ├── outputs/
-│   └── README.md
 │
 ├── Recommendation_System/
-│   ├── SkillMatch_AI_Recommendation.ipynb
-│   ├── artifacts/
-│   └── README.md
 │
 ├── Sentence_Transformer/
-│   ├── SkillMatch_AI_Sentence_Transformer.ipynb
-│   ├── artifacts/
-│   └── README.md
+│
+├── New_Dataset/
+│   │
+│   ├── 01_Data_Understanding.ipynb
+│   ├── 02_Feature_Engineering.ipynb
+│   ├── 03_Recommendation_Strategy_Design.ipynb
+│   ├── 04_Baseline_Model_TFIDF.ipynb
+│   ├── 05_Industry_Recommendation_Model.ipynb
+│   └── 06_Skill_Gap_Recommendation.ipynb
 │
 └── README.md
 ```
 
 ---
 
-## 📊 Dataset
+# 📊 Dataset
 
-Dataset yang digunakan berasal dari Kaggle:
+## AI-Powered Job Recommendations Dataset
 
-### Career Path Recommendations Dataset
+Sumber:
 
-Dataset berisi profil akademik dan keterampilan yang dipasangkan dengan career recommendation.
+```text
+Kaggle - AI-Powered Job Recommendations
+```
 
-### Ringkasan Dataset
+Ringkasan Dataset:
 
-| Informasi              | Nilai |
-| ---------------------- | ----- |
-| Total Profil           | 5.000 |
-| Setelah Cleaning       | 4.999 |
-| Total Career           | 12    |
-| Total Specialization   | 8     |
-| Total Unique Skills    | 10    |
-| Missing Certifications | 596   |
+| Informasi       | Nilai  |
+| --------------- | ------ |
+| Total Data      | 50.000 |
+| Jumlah Industri | 7      |
+| Skill Unik      | 29     |
 
-### Fitur yang Digunakan
+Industri yang tersedia:
 
-| Feature            | Deskripsi                  |
-| ------------------ | -------------------------- |
-| Education Level    | Jenjang pendidikan         |
-| Specialization     | Bidang studi               |
-| Skills             | Keterampilan yang dimiliki |
-| Certifications     | Sertifikasi pendukung      |
-| CGPA/Percentage    | Performa akademik          |
-| Recommended Career | Label karir                |
+- Software
+- Finance
+- Healthcare
+- Education
+- Marketing
+- Manufacturing
+- Retail
 
 ---
 
-## 🔍 Tahapan Pengembangan
+# 🔍 Temuan Penting dari EDA
 
-Project dikembangkan dalam beberapa tahap utama.
+## Skill Vocabulary
 
-### 1. Exploratory Data Analysis (EDA)
-
-Tahap eksplorasi data dilakukan untuk:
-
-- memahami distribusi career
-- memahami distribusi skill
-- menemukan missing values
-- menemukan duplicate records
-- mengidentifikasi pola antar fitur
-
-Output tahap ini tersedia pada folder:
+Dataset memiliki sekitar:
 
 ```text
-EDA_Preprocessing/
+29 skill unik
 ```
 
 ---
 
-### 2. Data Cleaning & Feature Engineering
+## Skill Ecosystem per Industri
 
-Tahap preprocessing meliputi:
+### Software
 
-- Duplicate Removal
-- Missing Value Handling
-- Skill Normalization
-- Text Standardization
-- CGPA Categorization
-- Career Profile Generation
+- Python
+- SQL
+- Java
+- React
+- AWS
+- Machine Learning
 
-Output utama:
+### Finance
 
-- dataset_clean.csv
-- skills_inventory.csv
-- unique_skills.json
+- Excel
+- Financial Modeling
+- Risk Analysis
+- SQL
+- Python
+
+### Healthcare
+
+- Nursing
+- Patient Care
+- Medical Research
+- Pharmaceuticals
+
+### Education
+
+- Teaching
+- Curriculum Design
+- EdTech
+- Research
+
+### Marketing
+
+- SEO
+- Google Ads
+- Content Writing
+- Social Media
+- Market Research
+
+### Manufacturing
+
+- Production Planning
+- Supply Chain
+- Quality Control
+
+### Retail
+
+- Sales
+- Customer Service
+- Merchandising
 
 ---
 
-### 3. Recommendation System
+# 📘 Ringkasan Notebook
 
-Tahap ini merupakan inti project.
+## 01_Data_Understanding.ipynb
 
-Sistem rekomendasi dibangun menggunakan:
+Tahap eksplorasi dataset.
 
-- Weighted Career Profile
-- Semantic Filtering
-- TF-IDF Vectorization
-- Cosine Similarity
+Aktivitas:
+
+- Pemeriksaan dataset
+- Analisis distribusi industri
+- Analisis distribusi skill
+- Analisis vocabulary
+- Eksplorasi hubungan antar fitur
 
 Output:
 
-- Top Career Recommendation
-- Similarity Score
-- Matching Career Profile
+- Pemahaman struktur dataset
+- Identifikasi skill ecosystem
 
-Folder:
+---
+
+## 02_Feature_Engineering.ipynb
+
+Tahap preprocessing dan feature engineering.
+
+Fitur yang dihasilkan:
 
 ```text
-Recommendation_System/
+skill_list
+skill_count
+profile_text
+classification_text
+```
+
+Contoh:
+
+```text
+python sql software entry_level
+```
+
+Output:
+
+- Dataset siap modeling
+- Feature untuk klasifikasi dan rekomendasi
+
+---
+
+## 03_Recommendation_Strategy_Design.ipynb
+
+Perancangan strategi sistem rekomendasi.
+
+Aktivitas:
+
+- Problem formulation
+- Strategy comparison
+- Recommendation architecture design
+
+Keputusan:
+
+```text
+Industry Recommendation
++
+Skill Gap Recommendation
+```
+
+menggantikan pendekatan Job Title Recommendation.
+
+---
+
+## 04_Baseline_Model_TFIDF.ipynb
+
+Eksperimen baseline recommendation.
+
+Metode:
+
+- TF-IDF
+- Cosine Similarity
+
+Temuan:
+
+- Similarity profile bekerja dengan baik
+- Job title recommendation tidak cukup kuat
+
+Kesimpulan:
+
+```text
+Job Title Recommendation dihentikan
 ```
 
 ---
 
-### 4. Sentence Transformer Experiment
+## 05_Industry_Recommendation_Model.ipynb
 
-Selain sistem rekomendasi utama berbasis TF-IDF, dilakukan juga eksperimen menggunakan Sentence Transformer untuk mengevaluasi kemampuan semantic embedding dalam memahami hubungan antar profil karir.
+Model klasifikasi industri.
 
-Eksperimen dilakukan menggunakan model:
+Input:
 
 ```text
-all-MiniLM-L6-v2
+Skills + Experience
 ```
 
-Tahapan eksperimen meliputi:
-
-- Semantic Profile Construction
-- Embedding Generation
-- Similarity Search
-- Dataset Forensics
-- Recommendation Evaluation
-
-Folder:
+Target:
 
 ```text
-Sentence_Transformer/
+Industry
+```
+
+Metode:
+
+- TF-IDF
+- Logistic Regression
+
+Hasil:
+
+```text
+Accuracy: 99.59%
+```
+
+Output:
+
+- Prediksi industri
+- Ranking probabilitas industri
+
+Artifact:
+
+```text
+industry_tfidf.pkl
+industry_classifier.pkl
 ```
 
 ---
 
-## 🔬 Hasil Eksperimen Sentence Transformer
+## 06_Skill_Gap_Recommendation.ipynb
 
-Eksperimen Sentence Transformer dilakukan untuk mengevaluasi apakah semantic embedding mampu meningkatkan kualitas rekomendasi dibandingkan pendekatan TF-IDF.
+Engine rekomendasi skill.
 
-Hasil analisis menunjukkan bahwa:
+Komponen:
 
-- Sentence Transformer berhasil menghasilkan embedding profile dengan dimensi 384.
-- Similarity score antar profile cenderung sangat tinggi.
-- Career recommendation masih kurang relevan untuk beberapa profile domain-spesifik.
-- Penyebab utama berasal dari kualitas dataset yang memiliki hanya 10 skill unik dan overlap skill yang sangat tinggi antar career.
+### Skill Co-occurrence Analysis
 
-### Temuan Dataset Forensics
-
-Analisis lebih lanjut menunjukkan bahwa:
-
-- setiap skill muncul pada hampir seluruh career
-- batas antar career sangat kabur
-- hubungan career dan skill relatif lemah
-- semantic signal dataset masih rendah
-
-Akibatnya, meskipun menggunakan model embedding modern, kualitas rekomendasi belum meningkat secara signifikan.
-
-### Kesimpulan Eksperimen
-
-Pada dataset SkillMatch AI saat ini:
-
-```text
-Sentence Transformer ≈ TF-IDF
-```
-
-Karena itu sistem utama tetap menggunakan:
-
-```text
-TF-IDF + Cosine Similarity
-```
-
-sebagai recommendation engine utama.
+Menganalisis skill yang sering muncul bersama.
 
 ---
 
-## 🧠 Pendekatan Pengembangan Model
+### Association Discovery
 
-Pada tahap awal pengembangan, dilakukan eksperimen menggunakan beberapa pendekatan klasifikasi multiclass.
+Menggunakan:
 
-Model yang diuji:
+- Support
+- Confidence
+- Lift
 
-- K-Nearest Neighbors (KNN)
-- Linear Support Vector Machine (SVM)
-
-Hasil evaluasi menunjukkan bahwa pendekatan klasifikasi menghasilkan performa yang kurang optimal.
-
-Penyebab utama:
-
-- tingginya semantic overlap antar career
-- jumlah skill yang terbatas
-- karakteristik dataset yang lebih cocok untuk similarity matching
-- banyak profil memiliki hubungan career-skill yang kurang konsisten
-
-Berdasarkan hasil tersebut, arah pengembangan project dialihkan menjadi sistem rekomendasi karir berbasis kemiripan profil.
-
-Pendekatan recommendation system terbukti lebih fleksibel dan lebih sesuai dengan karakteristik dataset dibandingkan pendekatan klasifikasi tradisional.
+untuk menemukan hubungan antar skill.
 
 ---
 
-## ⚙️ Teknologi yang Digunakan
+### Skill Gap Recommendation
 
-### Data Processing
+Mengidentifikasi skill penting yang belum dimiliki pengguna.
+
+Contoh:
+
+Input:
+
+```text
+Python
+SQL
+```
+
+Output:
+
+```text
+AWS
+React
+Machine Learning
+```
+
+---
+
+### Learning Path Recommendation
+
+Menyusun roadmap pembelajaran.
+
+Contoh:
+
+```text
+Intermediate
+├── React
+└── Java
+
+Advanced
+├── AWS
+└── Machine Learning
+```
+
+---
+
+### Explainable Recommendation
+
+Menjelaskan alasan di balik rekomendasi.
+
+Contoh:
+
+```text
+AWS direkomendasikan karena:
+
+• Muncul pada mayoritas profil Software
+• Berasosiasi kuat dengan Python
+• Berasosiasi kuat dengan SQL
+```
+
+Artifact:
+
+```text
+skill_gap_engine.pkl
+metadata.pkl
+```
+
+---
+
+# 🤖 Machine Learning Artifacts
+
+Artifact yang dihasilkan:
+
+```text
+artifacts/
+
+industry_tfidf.pkl
+industry_classifier.pkl
+
+skill_gap_engine.pkl
+metadata.pkl
+```
+
+Digunakan untuk:
+
+- Model Serving
+- Integrasi API
+- Deployment
+
+---
+
+# 📈 Evaluasi
+
+## Industry Recommendation
+
+Menggunakan:
+
+- Accuracy
+- Precision
+- Recall
+- F1-Score
+
+---
+
+## Skill Gap Recommendation
+
+Menggunakan:
+
+- HitRate@K
+- Coverage
+- Leave-One-Out Evaluation
+- Qualitative Evaluation
+
+---
+
+# ✅ Status Project Saat Ini
+
+## Selesai
+
+- Data Understanding
+- Feature Engineering
+- Recommendation Strategy Design
+- Baseline Recommendation
+- Industry Recommendation Model
+- Skill Co-occurrence Analysis
+- Association Discovery
+- Skill Gap Recommendation
+- Learning Path Recommendation
+- Explainable Recommendation
+- Evaluation Strategy
+- Deployment Artifacts
+
+---
+
+## Tahap Selanjutnya
+
+### Backend
+
+- FastAPI Development
+- Model Serving
+- REST API Integration
+
+### Frontend
+
+- Next.js Integration
+- Recommendation Dashboard
+- Interactive Visualization
+
+### Deployment
+
+- Vercel
+- Railway / Render
+- Production Model Hosting
+
+---
+
+# 🛠️ Tech Stack
+
+## Data Processing
 
 - Python
 - Pandas
 - NumPy
 
-### Visualization
-
-- Matplotlib
-- Seaborn
-
-### Machine Learning & NLP
+## Machine Learning
 
 - Scikit-learn
-- TF-IDF Vectorizer
-- Cosine Similarity
-- Sentence Transformers
-- Hugging Face Transformers
+- TF-IDF
+- Logistic Regression
+
+## Recommendation System
+
+- Co-occurrence Analysis
+- Association Rules
+- Explainable Recommendation
+
+## Deployment
+
+- FastAPI
+- Next.js
+- Railway
+- Render
+- Vercel
 
 ---
 
-## 🚀 Cara Menjalankan
+# 🔮 Pengembangan Selanjutnya
 
-### 1. Clone Repository
+Rencana pengembangan:
 
-```bash
-git clone https://github.com/pijak-skillmatch/skillmatch-ml.git
-cd skillmatch-ml
-```
-
-### 2. Install Dependencies
-
-Install dependency sesuai notebook yang akan dijalankan.
-
-Sebagian besar notebook juga dapat dijalankan langsung melalui Google Colab tanpa konfigurasi tambahan.
-
-### 3. Jalankan Notebook
-
-Urutan yang direkomendasikan:
-
-```text
-EDA_Preprocessing/
-        ↓
-Recommendation_System/
-        ↓
-Sentence_Transformer/
-```
+- Real-time labor market insights
+- Course recommendation system
+- Personalized career coaching
+- User profile history
+- Industry trend analytics
+- Interactive dashboard visualization
+- Advanced recommendation ranking
 
 ---
 
-## 📈 Roadmap Pengembangan
+# 👥 Tim
 
-### Current Version
+## PJK-GM002
 
-- [x] Data Understanding
-- [x] Data Cleaning
-- [x] Feature Engineering
-- [x] TF-IDF Recommendation System
-- [x] Semantic Filtering
-- [x] Recommendation Visualization
-- [x] Sentence Transformer Experiment
-- [x] Dataset Forensics Analysis
+Tema:
 
-### Next Version
+## AI for Smart Recommendation Systems
 
-- [ ] Explainable Recommendation
-- [ ] Skill Gap Analysis
-- [ ] Career Roadmap Recommendation
-- [ ] REST API Integration
-- [ ] Web Application Deployment
-- [ ] Real-World Career Dataset Integration
-
----
-
-## 👥 Tim Pengembang
-
-### PJK-GM002
-
-Capstone Project
-
-### AI for Smart Recommendation Systems
-
-SkillMatch AI dikembangkan sebagai bagian dari proyek Capstone untuk mengeksplorasi penerapan Artificial Intelligence dalam bidang career recommendation dan personalized learning.
+SkillMatch AI dikembangkan untuk mengeksplorasi bagaimana Artificial Intelligence dapat digunakan untuk membangun sistem rekomendasi yang transparan, mudah dipahami, dan mampu membantu pengguna mengambil keputusan karier serta pembelajaran secara lebih terarah.
